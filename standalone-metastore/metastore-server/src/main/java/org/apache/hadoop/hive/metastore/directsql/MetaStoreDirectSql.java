@@ -779,7 +779,7 @@ public class MetaStoreDirectSql {
       } else if (type == PartitionFilterGenerator.FilterType.Timestamp) {
         tableValue = dbType.toTimestamp(tableValue);
       } else if (type == PartitionFilterGenerator.FilterType.Integral) {
-        tableValue = "CAST(" + tableColumn + " AS decimal(21,0))";
+        tableValue = "HIVE_TRY_CAST_VARCHAR_TO_DECIMAL_21_0(" + tableColumn + ")";
       }
       String tableValue0 = tableValue;
       tableValue = " (case when " + tableColumn + " <> ?";
