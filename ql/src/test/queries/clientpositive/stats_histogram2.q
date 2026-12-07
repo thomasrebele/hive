@@ -8,7 +8,7 @@
 set hive.fetch.task.conversion=none;
 set metastore.stats.fetch.bitvector=true;
 set metastore.stats.fetch.kll=true;
-set hive.stats.fetch.column.stats=true;
+set hive.stats.fetch.column.stats=false;
 
 CREATE TABLE sh2a AS (SELECT cast(key as int) as k1, cast(key as int) as k2 FROM src);
 
@@ -21,6 +21,11 @@ SELECT count(1) FROM sh2a WHERE k1 < 10 AND k2 < 250;
 set hive.stats.kll.enable=true;
 CREATE TABLE sh2b AS (SELECT cast(key as int) as k1, cast(key as int) as k2 FROM src);
 ANALYZE TABLE sh2b COMPUTE STATISTICS FOR COLUMNS;
+
+DESCRIBE FORMATTED sh2b k1;
+DESCRIBE FORMATTED sh2b k2;
+
+set hive.stats.fetch.column.stats=true;
 
 DESCRIBE FORMATTED sh2b k1;
 DESCRIBE FORMATTED sh2b k2;
